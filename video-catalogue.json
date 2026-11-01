@@ -4,14 +4,16 @@
   "challenges": [
     {
       "challengeId": "01",
-      "availability": "The full 9:20 walkthrough and earlier challenge/example reels are on Instagram. The Instagram account is private, so approved followers can watch. The full video is not published on YouTube yet.",
+      "availability": "The revised 9:44 full walkthrough features the original cultural garden, two character voices, and three viewpoint-based illustrations. Watch on Instagram (approved followers; account is private). The full video is not published on YouTube yet.",
       "videos": [],
       "instagram": [
         {
-          "title": "Four marks, three worlds: full walkthrough (9:20)",
-          "url": "https://www.instagram.com/p/DfMYZL3hqBsKknMJeoEIX3RSOcYSa-qkkNq9sY0/",
+          "title": "Change where you look from: full two-voice walkthrough (9:44)",
+          "url": "https://www.instagram.com/p/DfMeC9APlSAeRlO2ZFtmgjwJFBSPSt7wiQyVFc0/",
           "verifiedAt": "2026-11-01",
-          "visibility": "followers_only"
+          "visibility": "followers_only",
+          "duration": "9:44",
+          "kind": "long"
         },
         {
           "title": "Challenge introduction",
