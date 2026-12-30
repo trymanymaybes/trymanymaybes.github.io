@@ -10,3 +10,19 @@
 .canvas-toolbar{position:relative;top:auto;left:auto;right:auto;margin:10px}
 
 #starter-modes .tools{max-width:360px;margin-top:6px}.starter-label{font-size:13px;font-weight:600}
+
+/* Match the creative field guide while preserving the workspace and controls. */
+:root{--paper:#fffaf0;--ink:#183e35;--line:#d5d6c7;--muted:#4a5e54}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{gap:14px;flex-wrap:wrap}
+.brand{font:800 28px/1.1 system-ui,sans-serif;letter-spacing:-1.8px;white-space:nowrap}
+.brand span{color:#ba4b37}
+.brand em{font:inherit}
+.playground-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:650}
+.playground-nav a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.playground-skip{position:absolute;left:-9999px}
+.playground-skip:focus{left:12px;top:12px;padding:12px;background:white;z-index:20;color:var(--ink)}
+.workspace{background:#fffef9;border-color:#a7b6a6}
+:focus-visible{outline:3px solid #ba4b37;outline-offset:3px}
+@media(max-width:700px){.playground-nav{gap:10px}.brand{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
