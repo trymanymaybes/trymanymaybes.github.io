@@ -17,6 +17,18 @@ jobs:
         with:
           node-version: '22'
       - run: node --test playground/tests/*.test.mjs
+  video-catalogue-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test video catalogue
+        run: node --test tests/video-model.test.mjs
   browser-matrix:
     runs-on: ubuntu-24.04
     # WebKit installs additional Ubuntu packages; a slow package mirror previously
@@ -62,15 +74,17 @@ jobs:
           if-no-files-found: ignore
   browser-checks:
     if: always()
-    needs: [unit-checks, browser-matrix]
+    needs: [unit-checks, video-catalogue-checks, browser-matrix]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
-      - name: Verify all required checks passed
+      - name: Verify all advisory checks passed
         env:
           UNIT_RESULT: ${{ needs.unit-checks.result }}
+          VIDEO_RESULT: ${{ needs.video-catalogue-checks.result }}
           BROWSER_RESULT: ${{ needs.browser-matrix.result }}
         run: |
           echo "Unit tests: $UNIT_RESULT"
+          echo "Video catalogue tests: $VIDEO_RESULT"
           echo "Browser matrix: $BROWSER_RESULT"
-          [[ "$UNIT_RESULT" == "success" && "$BROWSER_RESULT" == "success" ]]
+          [[ "$UNIT_RESULT" == "success" && "$VIDEO_RESULT" == "success" && "$BROWSER_RESULT" == "success" ]]
