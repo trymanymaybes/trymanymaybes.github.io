@@ -2,6 +2,7 @@ name: Playground browser and security checks
 on:
   push:
     branches: ['feat/playground-*', main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -18,7 +19,9 @@ jobs:
       - run: node --test playground/tests/*.test.mjs
   browser-matrix:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # WebKit installs additional Ubuntu packages; a slow package mirror previously
+    # exhausted the 15-minute job limit before any browser tests could run.
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -42,10 +45,14 @@ jobs:
           node-version: '22'
       - run: npm ci --ignore-scripts
         working-directory: playground/browser-tests
-      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Install browser and OS dependencies
+        run: npx playwright install --with-deps ${{ matrix.engine }}
         working-directory: playground/browser-tests
-      - run: npm test -- --project=${{ matrix.project }}
+        timeout-minutes: 30
+      - name: Run browser tests
+        run: npm test -- --project=${{ matrix.project }}
         working-directory: playground/browser-tests
+        timeout-minutes: 8
       - uses: actions/upload-artifact@v4
         if: always()
         with:
