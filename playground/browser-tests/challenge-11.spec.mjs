@@ -1,4 +1,7 @@
 import {test,expect} from '@playwright/test';
+// Match the site's production HTTPS origin; trust only the test server's ephemeral certificate.
+// WebKit upgrades insecure asset requests under the production CSP.
+test.use({baseURL:'https://127.0.0.1:4174',ignoreHTTPSErrors:true});
 test('Challenge 11 preserves observation and supports reveal, navigation and submission',async({page})=>{
  await page.goto('/challenge-11.html');
  const images=page.locator('img[src="challenge-11-observation.svg"]');

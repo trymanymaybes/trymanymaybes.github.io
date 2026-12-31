@@ -1,4 +1,7 @@
 import {test,expect} from '@playwright/test';
+// Match the site's production HTTPS origin; trust only the test server's ephemeral certificate.
+// WebKit upgrades insecure asset requests under the production CSP.
+test.use({baseURL:'https://127.0.0.1:4174',ignoreHTTPSErrors:true});
 const pages=['index.html','thinking.html','characters.html','coding.html','books.html','challenges.html'];
 test('redesign pages reflow and navigation remains usable',async({page})=>{
  for(const width of [375,768,1024,1440]){
@@ -7,6 +10,7 @@ test('redesign pages reflow and navigation remains usable',async({page})=>{
    const response=await page.goto('/'+route);
    expect(response.status()).toBe(200);
    await expect(page.locator('h1')).toHaveCount(1);
+   await expect.poll(()=>page.evaluate(()=>Boolean(document.querySelector('link[rel="stylesheet"][href="styles.css"]')?.sheet)),{message:route+' loads its stylesheet'}).toBe(true);
    await expect(page.getByRole('navigation',{name:'Main'})).toBeVisible();
    await expect(page.locator('a.skip')).toHaveAttribute('href','#main');
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);

@@ -5,9 +5,9 @@ on:
 permissions:
   contents: read
 jobs:
-  browser-checks:
+  unit-checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,15 +16,54 @@ jobs:
         with:
           node-version: '22'
       - run: node --test playground/tests/*.test.mjs
+  browser-matrix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: chromium
+            engine: chromium
+          - project: firefox
+            engine: firefox
+          - project: webkit
+            engine: webkit
+          - project: android-layout
+            engine: chromium
+          - project: iphone-layout
+            engine: webkit
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: npm ci --ignore-scripts
         working-directory: playground/browser-tests
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
         working-directory: playground/browser-tests
-      - run: npm test
+      - run: npm test -- --project=${{ matrix.project }}
         working-directory: playground/browser-tests
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: playground-browser-results
+          name: playground-browser-results-${{ matrix.project }}
           path: playground/browser-tests/test-results/
           retention-days: 7
+          if-no-files-found: ignore
+  browser-checks:
+    if: always()
+    needs: [unit-checks, browser-matrix]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Verify all required checks passed
+        env:
+          UNIT_RESULT: ${{ needs.unit-checks.result }}
+          BROWSER_RESULT: ${{ needs.browser-matrix.result }}
+        run: |
+          echo "Unit tests: $UNIT_RESULT"
+          echo "Browser matrix: $BROWSER_RESULT"
+          [[ "$UNIT_RESULT" == "success" && "$BROWSER_RESULT" == "success" ]]
