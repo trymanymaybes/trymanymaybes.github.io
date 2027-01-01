@@ -93,3 +93,23 @@ play.addEventListener('click', () => {
   frameRequest = requestAnimationFrame(tick);
 });
 draw(0);
+
+const steps = [...document.querySelectorAll('[data-gif-step]')];
+const stepLinks = [...document.querySelectorAll('.gif-step-nav a')];
+
+function showStep(focus = false) {
+  const selected = steps.find(step => '#' + step.id === location.hash);
+  const active = selected ?? steps[0];
+  for (const step of steps) step.hidden = step !== active;
+  for (const link of stepLinks) {
+    if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  }
+  if (!active.contains(demo) && frameRequest) pause();
+  if (selected && focus) selected.querySelector('h2').focus();
+}
+
+if (steps.length) {
+  showStep();
+  window.addEventListener('hashchange', () => showStep(true));
+}
