@@ -4,69 +4,13 @@
   align-items: center;
   gap: clamp(20px, 5vw, 56px);
 }
-.new-year-loop picture, .new-year-loop img, .gif-demo canvas {
+.new-year-loop picture, .new-year-loop img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 12px;
 }
-.gif-demo { max-width: 660px; }
-.gif-demo-controls {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 16px 0;
-}
-.gif-demo-controls label { flex: 1 1 190px; }
-.gif-demo-controls input { width: 100%; accent-color: var(--ink); }
-.gif-code {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
 @media (max-width: 680px) {
   .new-year-loop { grid-template-columns: 1fr; }
   .new-year-loop picture { max-width: 420px; }
 }
-
-.gif-step-nav ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-.gif-step-nav ol li { margin: 0; }
-.gif-step-nav a {
-  display: block;
-  padding: 7px 12px;
-  border: 1px solid var(--line);
-  border-radius: 100px;
-}
-.gif-step-nav a[aria-current="step"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--white);
-  font-weight: 650;
-}
-.gif-workshop [data-gif-step] { margin: 32px 0 45px; scroll-margin-top: 24px; }
-.gif-art-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-.gif-art-grid figure { margin: 0; }
-.gif-art-grid img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  border-radius: 10px;
-}
-.gif-art-grid figcaption { margin-top: 6px; }

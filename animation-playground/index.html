@@ -2,101 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Edit keyframes and masks, preview the Many Maybes animation, and make your own GIF in your browser.">
-<title>GIF playground | Many Maybes</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://trymanymaybes.github.io/gif-tutorial.html">
 <link rel="stylesheet" href="../styles.css">
-<link rel="stylesheet" href="playground.css">
-<script src="app.mjs" type="module"></script>
+<script src="redirect.mjs" type="module"></script>
+<title>GIF tutorial | Many Maybes</title>
 </head>
 <body>
-<div class="wrap mm-wrap">
-<a class="skip" href="#main">Skip to content</a>
-<header class="hide-embed mm-header"><a class="brand" href="../index.html" aria-label="Many Maybes home">many<span>.</span><em>maybes</em></a><nav aria-label="Main"><a href="../challenges.html">Draw</a><a href="../thinking.html">Think</a><a href="../characters.html">Pip &amp; Tuck</a><a href="../coding.html" aria-current="page">Code</a><a href="../books.html">Printables</a></nav><a class="header-share" href="../submit.html">Share yours <span aria-hidden="true">↗</span></a></header>
-<main id="main" class="mm-main">
-  <a class="back" href="../gif-tutorial.html">← GIF tutorial</a>
-  <h1>Make your own GIF</h1>
-  <p class="lead">Change the art, timing, or movement, then preview and export your animation.</p>
-  <p class="small" id="privacy-note">Your images and edits stay in this open tab. Refreshing clears them. Exporting makes a GIF you can download.</p>
-  <noscript><p>The playground needs JavaScript for local rendering and export. <a href="../gif-tutorial.html">Read the tutorial and download the source</a>.</p></noscript>
-  <nav class="animation-steps" aria-label="Playground steps">
-    <a href="#artwork">1. Artwork</a>
-    <a href="#masks">2. Masks</a>
-    <a href="#motion">3. Motion</a>
-    <a href="#timing">4. Colours and timing</a>
-    <a href="#export">5. Export</a>
-  </nav>
-  <div class="animation-workspace">
-    <fieldset class="animation-editors" id="editors" disabled>
-      <legend>Scene settings</legend>
-      <section id="artwork" data-editor aria-labelledby="artwork-heading">
-        <h2 id="artwork-heading">Artwork</h2>
-        <p>Start with Pip and Tuck or use two aligned drawings of your own. Choose square PNGs up to 2048 × 2048 pixels and 8 MB each.</p>
-        <label for="illustration-file">Illustration with characters</label>
-        <input type="file" id="illustration-file" accept="image/png,.png" aria-describedby="privacy-note">
-        <label for="background-file">Clean background</label>
-        <input type="file" id="background-file" accept="image/png,.png" aria-describedby="privacy-note">
-        <button type="button" class="btn light" id="reset-art">Restore original artwork</button>
-      </section>
-      <section id="masks" data-editor hidden aria-labelledby="masks-heading">
-        <h2 id="masks-heading">Masks</h2>
-        <p>Edit one SVG path at a time on a 720 × 720 canvas. The cutout preview shows what the mask keeps.</p>
-        <label for="layer">Character layer</label>
-        <select id="layer"></select>
-        <label for="mask-value">SVG path coordinates</label>
-        <textarea id="mask-value" class="animation-code" rows="7" maxlength="8000" spellcheck="false" autocapitalize="off" aria-describedby="mask-help"></textarea>
-        <p id="mask-help" class="small">Use path commands M, L, H, V, C, S, Q, T and Z. Lowercase commands use relative coordinates.</p>
-        <div class="animation-buttons"><button type="button" class="btn" id="apply-mask">Apply mask</button><button type="button" class="btn light" id="reset-mask">Reset this mask</button></div>
-        <canvas id="mask-preview" width="256" height="256" role="img" aria-label="Current character cutout"></canvas>
-      </section>
-      <section id="motion" data-editor hidden aria-labelledby="motion-heading">
-        <h2 id="motion-heading">Motion</h2>
-        <p>Change Pip’s flight as a list of keyframes. Each row contains time, x offset, y offset, rotation, and scale.</p>
-        <label for="keyframes">Departure and arrival keyframes (JSON)</label>
-        <textarea id="keyframes" class="animation-code" rows="14" maxlength="12000" spellcheck="false" autocapitalize="off" aria-describedby="keyframe-help"></textarea>
-        <p id="keyframe-help" class="small">Use 2–32 rows per track. Time is 0–7 seconds, x is ±900, y is ±720, rotation is ±90°, and scale is 0.2–2. Arrival starts after departure ends.</p>
-        <div class="animation-buttons"><button type="button" class="btn" id="apply-motion">Apply keyframes</button><button type="button" class="btn light" id="reset-motion">Reset keyframes</button></div>
-      </section>
-      <section id="timing" data-editor hidden aria-labelledby="timing-heading">
-        <h2 id="timing-heading">Colours and timing</h2>
-        <p>Change when the fireworks arrive and when the greeting appears. Young Tuck follows the first burst, and Old Tuck follows the second.</p>
-        <div class="animation-fields">
-          <label>First firework colour <input id="gold" type="color" value="#f8cd72"></label>
-          <label>First burst (seconds) <input id="goldAt" type="number" min="0.5" max="4.4" step="0.01" value="1.75"></label>
-          <label>Second firework colour <input id="teal" type="color" value="#48d3c2"></label>
-          <label>Second burst (seconds) <input id="tealAt" type="number" min="0.5" max="4.4" step="0.01" value="1.99"></label>
-          <label>Greeting (seconds) <input id="revealAt" type="number" min="0.7" max="4.1" step="0.01" value="1.77"></label>
-        </div>
-        <div class="animation-buttons"><button type="button" class="btn" id="apply-style">Apply colours and timing</button><button type="button" class="btn light" id="reset-style">Reset colours and timing</button></div>
-      </section>
-      <section id="export" data-editor hidden aria-labelledby="export-heading">
-        <h2 id="export-heading">Export</h2>
-        <p>Make a seven-second looping GIF from the changes you’ve applied.</p>
-        <div class="animation-fields">
-          <label>Dimensions <select id="export-size"><option value="540">540 × 540</option><option value="360">360 × 360</option></select></label>
-          <label>Frame rate <select id="export-fps"><option value="15">15 fps</option><option value="10">10 fps</option></select></label>
-        </div>
-        <button type="button" class="btn" id="make-gif">Make GIF</button>
-      </section>
-    </fieldset>
-    <section class="animation-preview" aria-labelledby="preview-heading">
-      <h2 id="preview-heading">Preview</h2>
-      <canvas id="stage" width="540" height="540" role="img" aria-label="Animated midnight scene preview"></canvas>
-      <div class="animation-preview-controls">
-        <button type="button" class="btn light" id="play" disabled>Play</button>
-        <label for="time">Timeline <output id="clock" for="time">2.75 s</output></label>
-        <input type="range" id="time" min="0" max="6.95" step=".05" value="2.75" disabled>
-      </div>
-    </section>
-  </div>
-  <p class="animation-status" id="status" role="status">Loading the example drawings…</p>
-  <div id="export-controls" class="animation-buttons" hidden>
-    <label for="export-progress">GIF progress</label><progress id="export-progress" max="100" value="0"></progress>
-    <button type="button" class="btn light" id="cancel-export">Cancel export</button>
-  </div>
-  <div id="download-controls" class="animation-buttons" hidden>
-    <a id="download" class="btn" download="many-maybes-animation.gif">Download GIF</a>
-  </div>
+<main class="wrap">
+  <h1>The GIF tutorial and editor are together</h1>
+  <p><a href="../gif-tutorial.html">Open the GIF tutorial</a></p>
 </main>
-<footer><div class="foot-brand"><a class="brand" href="../index.html">many<span>.</span><em>maybes</em></a><p>One start. Many possibilities.</p></div><div><strong>Explore</strong><a href="../challenges.html">Challenges</a><a href="../gallery.html">Possibilities &amp; videos</a><a href="../playground/">Drawing playground</a></div><div><strong>About</strong><a href="../philosophy.html">Our philosophy</a><a href="../instructions.html">How to take part</a><a href="../about.html">About Many Maybes</a></div><div><strong>Connect</strong><a href="../submit.html">Share your maybe</a><a href="../privacy.html">Privacy &amp; participation</a><a href="https://www.instagram.com/trymanymaybe/" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/@trymanymaybes" rel="noopener noreferrer">YouTube</a></div></footer></div></body></html>
+</body>
+</html>

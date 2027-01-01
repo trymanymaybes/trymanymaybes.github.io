@@ -1,112 +1,135 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fffaf0"><title>Animate a still illustration | Many Maybes</title><meta name="description" content="Rebuild the Many Maybes New Year GIF with the complete JavaScript, original artwork, SVG masks, and FFmpeg scripts."><link rel="canonical" href="https://trymanymaybes.github.io/gif-tutorial.html"><meta property="og:title" content="Animate a still illustration | Many Maybes"><meta property="og:description" content="Rebuild the Many Maybes New Year GIF with the complete JavaScript, original artwork, SVG masks, and FFmpeg scripts."><meta property="og:type" content="website"><meta property="og:url" content="https://trymanymaybes.github.io/gif-tutorial.html"><meta property="og:image" content="https://trymanymaybes.github.io/social/new-year-2027/midnight.webp"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="gif-tutorial.css"><script src="gif-tutorial.js" defer></script></head><body><div class="wrap mm-wrap"><a class="skip" href="#main">Skip to content</a><header class="hide-embed mm-header"><a class="brand" href="index.html" aria-label="Many Maybes home">many<span>.</span><em>maybes</em></a><nav aria-label="Main"><a href="challenges.html">Draw</a><a href="thinking.html">Think</a><a href="characters.html">Pip &amp; Tuck</a><a href="coding.html" aria-current="page">Code</a><a href="books.html">Printables</a></nav><a class="header-share" href="submit.html">Share yours <span aria-hidden="true">↗</span></a></header><main id="main" class="mm-main">
-  <article class="prose gif-workshop">
-    <a class="back" href="coding.html#animation-tutorials">← Make with code</a>
-    <h1>Animate a still illustration</h1>
-    <p class="lead">Rebuild the seven-second New Year GIF, from the original drawings to the finished loop.</p>
-    <div class="buttons">
-      <a class="btn" href="animation-playground/">Open the GIF playground</a>
-      <a class="btn light" href="social/new-year-2027/source/many-maybes-new-year-source.zip" download>Download the complete project ZIP</a>
-      <a class="btn light" href="gallery.html#new-year-2027">See the finished GIF</a>
-    </div>
-    <nav class="gif-step-nav" aria-label="GIF tutorial steps">
-      <ol>
-        <li><a href="#artwork">1. Artwork</a></li>
-        <li><a href="#layers">2. Cutouts</a></li>
-        <li><a href="#motion">3. Motion</a></li>
-        <li><a href="#render">4. Frames</a></li>
-        <li><a href="#export">5. Export</a></li>
-      </ol>
-    </nav>
-
-    <section id="artwork" data-gif-step aria-labelledby="artwork-title">
-      <h2 id="artwork-title" tabindex="-1">1. Start with the drawings</h2>
-      <p>The ZIP contains the original AI-assisted illustration, the clean background, four editable SVG masks, the complete JavaScript, the font files, and the FFmpeg export script. The drawings are supplied as PNGs, so you can reproduce this version without an image generator.</p>
-      <div class="gif-art-grid">
-        <figure>
-          <img src="social/new-year-2027/source/illustration-preview.webp" width="288" height="288" alt="Original midnight illustration with Pip on the pencil and both Tucks">
-          <figcaption><code>art/illustration.png</code><br>The characters and scene.</figcaption>
-        </figure>
-        <figure>
-          <img src="social/new-year-2027/source/background-preview.webp" width="288" height="288" alt="Midnight garden and sky with the characters removed">
-          <figcaption><code>art/clean-background.png</code><br>The scene behind the moving characters.</figcaption>
-        </figure>
-      </div>
-      <p>Install Node.js 22.12 or later in the Node 22 line, or Node.js 24 or newer, and FFmpeg. Unzip the project and open a terminal in that folder. The commands use a shell such as Linux, macOS, or WSL on Windows.</p>
-      <pre class="gif-code"><code>node --version
-ffmpeg -version
-npm ci</code></pre>
-      <div class="buttons"><a class="btn" href="#layers">Next · Make the cutouts →</a></div>
-      <p><a href="animation-playground/#artwork">Try this step in the browser playground →</a></p>
-    </section>
-
-    <section id="layers" data-gif-step aria-labelledby="layers-title">
-      <h2 id="layers-title" tabindex="-1">2. Cut out the characters</h2>
-      <p>Each SVG mask keeps one part of the illustration and makes the rest transparent. Pip and the pencil are one layer. Young Tuck and Old Tuck each have a body layer. Old Tuck’s arm and magnifier are a fourth layer, so they can swing around his shoulder.</p>
-      <div class="gif-art-grid">
-        <figure>
-          <img src="social/new-year-2027/source/cutout-preview.webp" width="288" height="288" loading="lazy" alt="Pip, both Tucks, and Old Tuck’s magnifier arm cut out from the scene">
-          <figcaption><code>build/layers/cutout-check.png</code></figcaption>
-        </figure>
-        <div>
-          <pre class="gif-code"><code>npm run layers</code></pre>
-          <p><code>src/layers.cjs</code> resizes the illustration to a 720 × 720 canvas and applies each mask. Each output PNG keeps the full canvas, so it lines up with the background and the motion coordinates.</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn how the Many Maybes animation works, edit it as you go, and export a GIF from your browser.">
+<title>Animate a still illustration | Many Maybes</title>
+<link rel="canonical" href="https://trymanymaybes.github.io/gif-tutorial.html">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="animation-playground/playground.css">
+<script src="animation-playground/app.mjs" type="module"></script>
+</head>
+<body>
+<div class="wrap mm-wrap">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hide-embed mm-header"><a class="brand" href="index.html" aria-label="Many Maybes home">many<span>.</span><em>maybes</em></a><nav aria-label="Main"><a href="challenges.html">Draw</a><a href="thinking.html">Think</a><a href="characters.html">Pip &amp; Tuck</a><a href="coding.html" aria-current="page">Code</a><a href="books.html">Printables</a></nav><a class="header-share" href="submit.html">Share yours <span aria-hidden="true">↗</span></a></header>
+<main id="main" class="mm-main">
+  <a class="back" href="coding.html#animation-tutorials">← Make with code</a>
+  <h1>Animate a still illustration</h1>
+  <p class="lead">Rebuild the Many Maybes New Year loop. Each step explains one part of the animation and lets you try it in the same preview.</p>
+  <div class="buttons">
+    <a class="btn light" href="social/new-year-2027/source/many-maybes-new-year-source.zip" download>Download the code and artwork</a>
+    <a class="btn light" href="gallery.html#new-year-2027">See the original GIF</a>
+  </div>
+  <p class="small" id="privacy-note">Your images and edits stay in this open tab. Refreshing clears them. Exporting makes a GIF you can download.</p>
+  <noscript><p>The editor and live preview need JavaScript. You can still read the steps below and download the complete project.</p></noscript>
+  <nav class="animation-steps" aria-label="GIF tutorial steps">
+    <a href="#artwork">1. Artwork</a>
+    <a href="#masks">2. Cutouts</a>
+    <a href="#motion">3. Motion</a>
+    <a href="#timing">4. Frames and timing</a>
+    <a href="#export">5. Export</a>
+  </nav>
+  <div class="animation-workspace">
+    <fieldset class="animation-editors" id="editors" disabled>
+      <legend>Build your animation</legend>
+      <section id="artwork" data-editor aria-labelledby="artwork-heading">
+        <h2 id="artwork-heading" tabindex="-1">1. Start with the drawings</h2>
+        <p>The original illustration has Pip and both Tucks in the midnight garden. A second image shows the same garden without them. That clean background fills the space they leave when they move.</p>
+        <p>Use the built-in drawings or choose two aligned square PNGs, up to 2048 × 2048 pixels and 8 MB each.</p>
+        <label for="illustration-file">Illustration with characters</label>
+        <input type="file" id="illustration-file" accept="image/png,.png" aria-describedby="privacy-note">
+        <label for="background-file">Clean background</label>
+        <input type="file" id="background-file" accept="image/png,.png" aria-describedby="privacy-note">
+        <button type="button" class="btn light" id="reset-art">Restore original artwork</button>
+        <details class="animation-notes">
+          <summary>Use the original files offline</summary>
+          <p>The ZIP contains the original AI-assisted illustration, clean background, editable masks, fonts, JavaScript, and FFmpeg script. It needs Node.js and FFmpeg. After extracting it, run <code>npm ci</code> and <code>npm run build</code> to rebuild both GIF sizes.</p>
+        </details>
+      </section>
+      <section id="masks" data-editor aria-labelledby="masks-heading">
+        <h2 id="masks-heading" tabindex="-1">2. Cut out the characters</h2>
+        <p>A mask keeps the pixels inside a shape and removes the rest. Pip and the pencil move together. Old Tuck’s arm gets a separate mask so the magnifier can swing from his shoulder.</p>
+        <p>Edit one path at a time on the 720 × 720 canvas. Apply the mask to see the new cutout and the full scene.</p>
+        <label for="layer">Character layer</label>
+        <select id="layer"></select>
+        <label for="mask-value">SVG path coordinates</label>
+        <textarea id="mask-value" class="animation-code" rows="7" maxlength="8000" spellcheck="false" autocapitalize="off" aria-describedby="mask-help"></textarea>
+        <p id="mask-help" class="small">Use path commands M, L, H, V, C, S, Q, T and Z. Lowercase commands use relative coordinates.</p>
+        <div class="animation-buttons"><button type="button" class="btn" id="apply-mask">Apply mask</button><button type="button" class="btn light" id="reset-mask">Reset this mask</button></div>
+        <canvas id="mask-preview" width="256" height="256" role="img" aria-label="Current character cutout"></canvas>
+        <details class="animation-notes">
+          <summary>How the cutout is made</summary>
+          <p>The browser draws the illustration onto a canvas and keeps the part that overlaps the path. In the downloaded project, <code>npm run layers</code> does the equivalent with Sharp and writes four transparent PNGs.</p>
+          <pre class="animation-sample"><code>context.globalCompositeOperation = 'destination-in';
+context.fill(new Path2D(path), 'evenodd');</code></pre>
+        </details>
+      </section>
+      <section id="motion" data-editor aria-labelledby="motion-heading">
+        <h2 id="motion-heading" tabindex="-1">3. Set the keyframes</h2>
+        <p>A keyframe describes one pose. Each row gives Pip’s time, x offset, y offset, tilt, and scale. The renderer fills in the motion between rows.</p>
+        <p>Try changing the third row’s y offset from <code>-6</code> to <code>-60</code>. Apply your changes, then scrub to 0.67 seconds to see Pip fly higher.</p>
+        <label for="keyframes">Departure and arrival keyframes (JSON)</label>
+        <textarea id="keyframes" class="animation-code" rows="14" maxlength="12000" spellcheck="false" autocapitalize="off" aria-describedby="keyframe-help"></textarea>
+        <p id="keyframe-help" class="small">Use 2–32 rows per track. Time is 0–7 seconds, x is ±900, y is ±720, rotation is ±90°, and scale is 0.2–2. Arrival starts after departure ends.</p>
+        <div class="animation-buttons"><button type="button" class="btn" id="apply-motion">Apply keyframes</button><button type="button" class="btn light" id="reset-motion">Reset keyframes</button></div>
+        <details class="animation-notes">
+          <summary>Read a keyframe</summary>
+          <pre class="animation-sample"><code>[0.67, 48, -6, -12, 0.99]</code></pre>
+          <p>At 0.67 seconds, Pip is 48 pixels right and 6 pixels above the starting position, tilted −12 degrees, and scaled to 99%. The same departure and arrival tracks live in <code>src/motion.cjs</code> in the ZIP.</p>
+        </details>
+      </section>
+      <section id="timing" data-editor aria-labelledby="timing-heading">
+        <h2 id="timing-heading" tabindex="-1">4. Render and time the frames</h2>
+        <p>The renderer builds each frame from the background, character poses, fireworks, and lettering. Young Tuck reacts to the first burst, and Old Tuck follows the second.</p>
+        <p>Try moving the first burst to 2.5 seconds and changing its colour. Apply, then scrub to the new time to see Young Tuck react.</p>
+        <div class="animation-fields">
+          <label>First firework colour <input id="gold" type="color" value="#f8cd72"></label>
+          <label>First burst (seconds) <input id="goldAt" type="number" min="0.5" max="4.4" step="0.01" value="1.75"></label>
+          <label>Second firework colour <input id="teal" type="color" value="#48d3c2"></label>
+          <label>Second burst (seconds) <input id="tealAt" type="number" min="0.5" max="4.4" step="0.01" value="1.99"></label>
+          <label>Greeting (seconds) <input id="revealAt" type="number" min="0.7" max="4.1" step="0.01" value="1.77"></label>
         </div>
-      </div>
-      <pre class="gif-code"><code>await sharp(illustration)
-  .ensureAlpha()
-  .composite([{ input: mask, blend: 'dest-in' }])
-  .png()
-  .toFile(outputFile);</code></pre>
-      <p>Open a file in <code>art/masks/</code> to inspect the outline. To use your own art, make an empty background and a second drawing with your characters in the same positions. Trace each layer as a solid white shape on a transparent 720 × 720 SVG canvas.</p>
-      <div class="buttons"><a class="btn light" href="#artwork">← Artwork</a><a class="btn" href="#motion">Next · Set the motion →</a></div>
-      <p><a href="animation-playground/#masks">Try this step in the browser playground →</a></p>
-    </section>
-
-    <section id="motion" data-gif-step aria-labelledby="motion-title">
-      <h2 id="motion-title" tabindex="-1">3. Set the poses and reactions</h2>
-      <p>In <code>src/motion.cjs</code>, Pip’s path is a series of rows in the form <code>[seconds, x offset, y offset, rotation, scale]</code>. The renderer interpolates between rows. Negative y offsets move Pip up. Rotation is in degrees around the pencil’s pivot.</p>
-      <pre class="gif-code"><code>// From vehicle() in src/motion.cjs
-[.42,   8,   7,   5, 1],
-[.67,  48,  -6, -12, .99],
-[1.01, 156, -91, -20, .84],</code></pre>
-      <p>Young Tuck flinches at the gold burst at 1.75 s, then hops. Old Tuck turns his magnifier arm around the shoulder point <code>(519, 505)</code> as the teal burst arrives at 1.99 s. The demo below uses a simplified pencil so you can see the timing clearly.</p>
-      <div class="gif-demo">
-        <canvas width="600" height="180" role="img" aria-label="A pencil follows an arc as two timed fireworks animate.">A pencil follows an arc as two timed fireworks animate.</canvas>
-        <div class="gif-demo-controls">
-          <button type="button" class="btn light">Play</button>
-          <label>Timeline <input type="range" min="0" max="139" step="1" value="0"></label>
-          <output>0.00 s · Frame 1 of 140</output>
+        <div class="animation-buttons"><button type="button" class="btn" id="apply-style">Apply colours and timing</button><button type="button" class="btn light" id="reset-style">Reset colours and timing</button></div>
+        <details class="animation-notes">
+          <summary>Render individual frames offline</summary>
+          <p>The downloaded project renders the original at 20 frames per second. Frame 35 is 1.75 seconds, and frame 55 is 2.75 seconds. This command renders just those two frames so you can check the timing.</p>
+          <pre class="animation-sample"><code>npm run frames -- 35 55</code></pre>
+        </details>
+      </section>
+      <section id="export" data-editor aria-labelledby="export-heading">
+        <h2 id="export-heading" tabindex="-1">5. Export the loop</h2>
+        <p>Make a seven-second looping GIF from your applied changes. Use 540 × 540 at 15 fps for the Gallery dimensions, or choose a smaller size or lower frame rate for a lighter file.</p>
+        <div class="animation-fields">
+          <label>Dimensions <select id="export-size"><option value="540">540 × 540</option><option value="360">360 × 360</option></select></label>
+          <label>Frame rate <select id="export-fps"><option value="15">15 fps</option><option value="10">10 fps</option></select></label>
         </div>
+        <button type="button" class="btn" id="make-gif">Make GIF</button>
+        <details class="animation-notes">
+          <summary>How GIF export works</summary>
+          <p>The browser shares a colour palette across the frames and encodes them in a background worker inside this tab. The downloaded project uses FFmpeg instead. After <code>npm run frames</code>, run <code>npm run gif</code> for the 720 × 720 original and the smaller Gallery version.</p>
+        </details>
+      </section>
+    </fieldset>
+    <section class="animation-preview" aria-labelledby="preview-heading">
+      <h2 id="preview-heading">Preview</h2>
+      <canvas id="stage" width="540" height="540" role="img" aria-label="Animated midnight scene preview"></canvas>
+      <div class="animation-preview-controls">
+        <button type="button" class="btn light" id="play" disabled>Play</button>
+        <label for="time">Timeline <output id="clock" for="time">2.75 s</output></label>
+        <input type="range" id="time" min="0" max="6.95" step=".05" value="2.75" disabled>
       </div>
-      <div class="buttons"><a class="btn light" href="#layers">← Cutouts</a><a class="btn" href="#render">Next · Render frames →</a></div>
-      <p><a href="animation-playground/#motion">Try this step in the browser playground →</a></p>
     </section>
-
-    <section id="render" data-gif-step aria-labelledby="render-title">
-      <h2 id="render-title" tabindex="-1">4. Draw the in-between frames</h2>
-      <p><code>src/render.cjs</code> composites the clean background, transformed character cutouts, fireworks, and lettering. The fireworks start with seeded particle directions and speeds, so rendering a single frame gives the same burst as rendering the full sequence. The golden spark traces the outline that becomes the zero.</p>
-      <pre class="gif-code"><code>npm run frames -- 35 40 55</code></pre>
-      <p>Open <code>build/frames/035.png</code>, <code>040.png</code>, and <code>055.png</code>. At 20 fps, these show the gold burst, the teal burst, and the greeting reveal. When the timing looks right, render all 140 frames.</p>
-      <pre class="gif-code"><code>npm run frames</code></pre>
-      <p><strong>Try changing one thing.</strong> Colour the gold burst differently in the <code>fireworks</code> array or move one of Pip’s keyframes. Render a few numbered frames again before generating the whole loop.</p>
-      <div class="buttons"><a class="btn light" href="#motion">← Motion</a><a class="btn" href="#export">Next · Export the GIF →</a></div>
-      <p><a href="animation-playground/#timing">Try this step in the browser playground →</a></p>
-    </section>
-
-    <section id="export" data-gif-step aria-labelledby="export-title">
-      <h2 id="export-title" tabindex="-1">5. Export the loop</h2>
-      <p>Run <code>npm run gif</code>. The included <code>encode.sh</code> selects a shared colour palette from the sequence and applies it when encoding the GIF. This keeps the sky and the characters’ colours consistent across frames. <code>-loop 0</code> repeats the animation.</p>
-      <pre class="gif-code"><code>npm run gif
-ffprobe -v error -select_streams v:0 \
-  -show_entries stream=width,height,nb_frames,duration \
-  -of default=noprint_wrappers=1 build/many-maybes-new-year-2027.gif</code></pre>
-      <p>Look for 720 × 720, 140 frames, and a seven-second duration. <code>build/midnight.gif</code> is the smaller 540 × 540 Gallery version. Once the dependencies are installed, you can run every step at once with <code>npm run build</code>.</p>
-      <div class="buttons">
-        <a class="btn light" href="#render">← Frames</a>
-        <a class="btn" href="social/new-year-2027/source/many-maybes-new-year-source.zip" download>Download the complete project ZIP</a>
-      </div>
-      <p><a href="animation-playground/#export">Try this step in the browser playground →</a></p>
-    </section>
-  </article>
+  </div>
+  <p class="animation-status" id="status" role="status">Loading the example drawings…</p>
+  <div id="export-controls" class="animation-buttons" hidden>
+    <label for="export-progress">GIF progress</label><progress id="export-progress" max="100" value="0"></progress>
+    <button type="button" class="btn light" id="cancel-export">Cancel export</button>
+  </div>
+  <div id="download-controls" class="animation-buttons" hidden>
+    <a id="download" class="btn" download="many-maybes-animation.gif">Download GIF</a>
+  </div>
 </main>
 <footer><div class="foot-brand"><a class="brand" href="index.html">many<span>.</span><em>maybes</em></a><p>One start. Many possibilities.</p></div><div><strong>Explore</strong><a href="challenges.html">Challenges</a><a href="gallery.html">Possibilities &amp; videos</a><a href="playground/">Drawing playground</a></div><div><strong>About</strong><a href="philosophy.html">Our philosophy</a><a href="instructions.html">How to take part</a><a href="about.html">About Many Maybes</a></div><div><strong>Connect</strong><a href="submit.html">Share your maybe</a><a href="privacy.html">Privacy &amp; participation</a><a href="https://www.instagram.com/trymanymaybe/" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/@trymanymaybes" rel="noopener noreferrer">YouTube</a></div></footer></div></body></html>

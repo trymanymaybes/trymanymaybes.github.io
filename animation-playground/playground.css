@@ -26,3 +26,11 @@
   .animation-preview { grid-row: 1; }
   .animation-preview canvas { max-width: 440px; margin: auto; }
 }
+.animation-notes { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; }
+.animation-notes summary { font-weight: 650; cursor: pointer; }
+.animation-notes p { margin: 10px 0; }
+.animation-sample { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; background: var(--paper); border-radius: 8px; }
+.animation-editors h2 { scroll-margin-top: 16px; }
+@media (min-width: 781px) {
+  .animation-preview { position: sticky; top: 12px; }
+}

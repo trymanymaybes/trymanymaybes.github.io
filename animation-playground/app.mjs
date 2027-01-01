@@ -14,7 +14,10 @@ const keyframeInput = get('keyframes');
 const timeline = get('time');
 const play = get('play');
 const styleFields = Object.keys(originalStyle).map(get);
-const sourceFiles = {illustration:'assets/illustration.png', background:'assets/background.png'};
+const sourceFiles = {
+  illustration:new URL('./assets/illustration.png', import.meta.url),
+  background:new URL('./assets/background.png', import.meta.url)
+};
 const originals = {};
 const images = {};
 const masks = {...originalMasks};
@@ -136,14 +139,21 @@ function togglePreview() {
   animation = requestAnimationFrame(tick);
 }
 
-function selectStep() {
+function selectStep(focus = false) {
+  const previousLinks = {'#layers':'#masks', '#render':'#timing'};
+  const hash = previousLinks[location.hash] ?? location.hash;
   const steps = [...document.querySelectorAll('[data-editor]')];
-  const active = steps.find(step => '#' + step.id === location.hash) ?? steps[0];
+  const selected = steps.find(step => '#' + step.id === hash);
+  const active = selected ?? steps[0];
+  if (selected && hash !== location.hash) {
+    history.replaceState(null, '', hash);
+  }
   for (const step of steps) step.hidden = step !== active;
   for (const item of document.querySelectorAll('.animation-steps a')) {
     if (item.hash === '#' + active.id) item.setAttribute('aria-current', 'step');
     else item.removeAttribute('aria-current');
   }
+  if (selected && focus) active.querySelector('h2').focus();
 }
 
 function setLocked(locked) {
@@ -334,7 +344,7 @@ async function init() {
 }
 
 selectStep();
-window.addEventListener('hashchange', selectStep);
+window.addEventListener('hashchange', () => selectStep(true));
 timeline.addEventListener('input', () => {
   stopPreview();
   void queueFrame();
