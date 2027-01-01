@@ -28,7 +28,7 @@ function group(c){
  }
  if(c.instagram.length){
   const social=node('details',null,'video-social');social.append(node('summary','Instagram reels ('+c.instagram.length+')'));
-  social.append(node('p','Instagram may require sign-in or follower access.','small'));const list=node('ul');
+  social.append(node('p','Instagram may require sign-in.','small'));const list=node('ul');
   for(const v of c.instagram){const li=node('li');li.append(link(v.title+' ↗',v.url));list.append(li);}social.append(list);content.append(social);
  }
  content.append(link('Try Challenge '+c.id+' →',c.page));details.append(content);return details;
@@ -44,6 +44,6 @@ async function init(){
  const frag=document.createDocumentFragment();for(const c of groups)frag.append(group(c));root.replaceChildren(frag);
  const jump=document.getElementById('video-challenge-select');for(const c of groups){const option=node('option','Challenge '+c.id+' · '+c.title);option.value=c.id;jump.append(option);}
  jump.addEventListener('change',()=>{if(jump.value)location.hash='videos-'+jump.value;});document.getElementById('video-jump').hidden=false;
- document.getElementById('video-updated').textContent='Video availability checked '+videos.verifiedAt+'.';reveal();
+ document.getElementById('video-updated').textContent='Video catalogue updated '+videos.verifiedAt+'.';reveal();
 }
 init().catch(()=>{document.getElementById('video-updated').textContent='Embedded players are temporarily unavailable. Use the video links below.';});

@@ -2,7 +2,7 @@
 const text=v=>typeof v==='string'&&v.trim().length>0;
 export function youtubeId(id){return typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id);}
 export function instagramURL(value){
- try {const u=new URL(value);return u.protocol==='https:'&&u.hostname==='www.instagram.com'&&!u.username&&!u.password&&/^\/(?:trymanymaybe\/)?(?:reel|p)\/[A-Za-z0-9_-]+\/$/.test(u.pathname)&&!u.search&&!u.hash;}catch{return false;}
+ return typeof value==='string'&&/^https:\/\/www\.instagram\.com\/(?:trymanymaybe\/)?(?:reel|p)\/[A-Za-z0-9_-]+\/$/.test(value);
 }
 export function videoGroups(challenges,catalogue){
  if(!Array.isArray(challenges?.items)||!Array.isArray(catalogue?.challenges)||catalogue.version!==1)throw Error('Invalid video catalogue');
@@ -14,7 +14,7 @@ export function videoGroups(challenges,catalogue){
    seen.add(v.id);return true;
   });
   const instagram=(Array.isArray(source.instagram)?source.instagram:[]).filter(v=>{
-   if(!text(v.title)||!instagramURL(v.url)||seenReels.has(v.url))return false;seenReels.add(v.url);return true;
+   if(v.visibility!=='public'||!text(v.title)||!instagramURL(v.url)||seenReels.has(v.url))return false;seenReels.add(v.url);return true;
   });
   return {...c,availability:text(source.availability)?source.availability:'No public videos are available for this challenge yet.',videos,instagram};
  }).sort((a,b)=>Number(a.id)-Number(b.id));
