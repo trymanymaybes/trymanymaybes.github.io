@@ -1,0 +1,34 @@
+.new-year-loop {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 5vw, 56px);
+}
+.new-year-loop picture, .new-year-loop img, .gif-demo canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.gif-demo { max-width: 660px; }
+.gif-demo-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 16px 0;
+}
+.gif-demo-controls label { flex: 1 1 190px; }
+.gif-demo-controls input { width: 100%; accent-color: var(--ink); }
+.gif-code {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 680px) {
+  .new-year-loop { grid-template-columns: 1fr; }
+  .new-year-loop picture { max-width: 420px; }
+}

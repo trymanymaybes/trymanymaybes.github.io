@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fffaf0"><title>Animate a still illustration | Many Maybes</title><meta name="description" content="Learn how Many Maybes made a seven-second animated GIF with transparent layers, keyframes, and FFmpeg."><link rel="canonical" href="https://trymanymaybes.github.io/gif-tutorial.html"><meta property="og:title" content="Animate a still illustration | Many Maybes"><meta property="og:description" content="Learn how Many Maybes made a seven-second animated GIF with transparent layers, keyframes, and FFmpeg."><meta property="og:type" content="website"><meta property="og:url" content="https://trymanymaybes.github.io/gif-tutorial.html"><meta property="og:image" content="https://trymanymaybes.github.io/social/new-year-2027/midnight.webp"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="gif-tutorial.css"><script src="gif-tutorial.js" defer></script></head><body><div class="wrap mm-wrap"><a class="skip" href="#main">Skip to content</a><header class="hide-embed mm-header"><a class="brand" href="index.html" aria-label="Many Maybes home">many<span>.</span><em>maybes</em></a><nav aria-label="Main"><a href="challenges.html">Draw</a><a href="thinking.html">Think</a><a href="characters.html">Pip &amp; Tuck</a><a href="coding.html" aria-current="page">Code</a><a href="books.html">Printables</a></nav><a class="header-share" href="submit.html">Share yours <span aria-hidden="true">↗</span></a></header><main id="main" class="mm-main">
+  <article class="prose">
+    <a class="back" href="coding.html#animation-tutorials">← Make with code</a>
+    <h1>Animate a still illustration</h1>
+    <p class="lead">How a single midnight scene became a seven-second GIF with Pip, Young Tuck and Old Tuck.</p>
+    <p><a href="gallery.html#new-year-2027">See the finished loop in the gallery →</a></p>
+    <h2>1. Draw the layers</h2>
+    <p>We started with an AI-assisted storybook illustration. We made a clean background with the characters removed, then used SVG outlines to cut transparent PNG layers from the original. Pip and the pencil travel together. Old Tuck’s magnifier arm gets its own layer so it can turn around the shoulder.</p>
+    <h2>2. Set the poses and timing</h2>
+    <p>A keyframe stores a time and a pose. We recorded Pip’s position, tilt and scale at a handful of moments, then used cubic interpolation to draw the poses in between. Young Tuck hops at the gold burst at 1.75 s. Old Tuck lifts his magnifier around the teal burst at 1.99 s. The greeting holds long enough to read, then fades before the animation returns to its opening pose.</p>
+    <div class="gif-demo">
+      <canvas width="600" height="180" role="img" aria-label="A pencil follows an arc as two timed fireworks animate.">A pencil follows an arc as two timed fireworks animate.</canvas>
+      <div class="gif-demo-controls">
+        <button type="button" class="btn light">Play</button>
+        <label>Timeline <input type="range" min="0" max="139" step="1" value="0"></label>
+        <output>0.00 s · Frame 1 of 140</output>
+      </div>
+      <p class="small">This simplified demo shows the same timing. Scrub the slider and watch for the two bursts.</p>
+    </div>
+    <h2>3. Render frames and make the GIF</h2>
+    <p>JavaScript laid out the sprites and sparks in SVG. Sharp drew each frame as a PNG. A seven-second loop at 20 frames per second gives 140 PNGs, from <code>000.png</code> to <code>139.png</code>. FFmpeg built a shared colour palette from those frames, then used it to encode the looping GIF.</p>
+    <pre class="gif-code"><code>ffmpeg -framerate 20 -i frames/%03d.png -vf palettegen -frames:v 1 palette.png
+ffmpeg -framerate 20 -i frames/%03d.png -i palette.png -lavfi paletteuse -loop 0 midnight.gif</code></pre>
+    <p><strong>Try it.</strong> Start with a background and one transparent cutout. Choose three poses and let code fill in the frames. Make your last pose return to the first, then watch the transition to see whether the loop feels continuous.</p>
+  </article>
+</main>
+<footer><div class="foot-brand"><a class="brand" href="index.html">many<span>.</span><em>maybes</em></a><p>One start. Many possibilities.</p></div><div><strong>Explore</strong><a href="challenges.html">Challenges</a><a href="gallery.html">Possibilities &amp; videos</a><a href="playground/">Drawing playground</a></div><div><strong>About</strong><a href="philosophy.html">Our philosophy</a><a href="instructions.html">How to take part</a><a href="about.html">About Many Maybes</a></div><div><strong>Connect</strong><a href="submit.html">Share your maybe</a><a href="privacy.html">Privacy &amp; participation</a><a href="https://www.instagram.com/trymanymaybe/" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/@trymanymaybes" rel="noopener noreferrer">YouTube</a></div></footer></div></body></html>
