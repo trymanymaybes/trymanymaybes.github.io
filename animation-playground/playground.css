@@ -1,0 +1,28 @@
+.animation-steps { flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+.animation-steps a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 100px; }
+.animation-steps a[aria-current="step"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.animation-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 4vw, 44px); align-items: start; }
+.animation-editors,.animation-preview { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: clamp(14px, 3vw, 23px); background: var(--white); }
+.animation-editors section,.animation-preview { margin: 0; }
+.animation-editors legend { padding: 0 6px; font-size: .87rem; font-weight: 650; }
+.animation-editors label { display: block; font-weight: 600; }
+.animation-editors input,.animation-editors select,.animation-editors textarea { max-width: 100%; margin: 4px 0 12px; }
+.animation-editors select { color: var(--ink); font: inherit; }
+.animation-editors input[type="file"] { display: block; }
+.animation-editors input[type="number"] { width: 5em; }
+.animation-code { width: 100%; display: block; resize: vertical; font: .93rem/1.45 ui-monospace, monospace; white-space: pre; }
+.animation-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 155px),1fr)); gap: 8px 14px; }
+.animation-buttons { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.animation-preview canvas,#mask-preview { display: block; background: #102531; width: 100%; height: auto; border-radius: 8px; }
+#mask-preview { max-width: 185px; margin-top: 14px; background-color: #ede5d7; }
+.animation-preview-controls { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 7px 12px; margin-top: 14px; }
+.animation-preview-controls input { grid-column: 2; width: 100%; margin: 0; }
+.animation-preview-controls output { float: right; }
+.animation-preview-controls button { grid-row: span 2; }
+.animation-status { min-height: 1.6em; margin: 16px 0 8px; }
+#export-progress { accent-color: var(--ink); }
+@media (max-width: 780px) {
+  .animation-workspace { grid-template-columns: 1fr; }
+  .animation-preview { grid-row: 1; }
+  .animation-preview canvas { max-width: 440px; margin: auto; }
+}

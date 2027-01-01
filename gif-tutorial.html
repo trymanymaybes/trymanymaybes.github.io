@@ -4,7 +4,8 @@
     <h1>Animate a still illustration</h1>
     <p class="lead">Rebuild the seven-second New Year GIF, from the original drawings to the finished loop.</p>
     <div class="buttons">
-      <a class="btn" href="social/new-year-2027/source/many-maybes-new-year-source.zip" download>Download the complete project ZIP</a>
+      <a class="btn" href="animation-playground/">Open the GIF playground</a>
+      <a class="btn light" href="social/new-year-2027/source/many-maybes-new-year-source.zip" download>Download the complete project ZIP</a>
       <a class="btn light" href="gallery.html#new-year-2027">See the finished GIF</a>
     </div>
     <nav class="gif-step-nav" aria-label="GIF tutorial steps">
@@ -35,6 +36,7 @@
 ffmpeg -version
 npm ci</code></pre>
       <div class="buttons"><a class="btn" href="#layers">Next · Make the cutouts →</a></div>
+      <p><a href="animation-playground/#artwork">Try this step in the browser playground →</a></p>
     </section>
 
     <section id="layers" data-gif-step aria-labelledby="layers-title">
@@ -57,6 +59,7 @@ npm ci</code></pre>
   .toFile(outputFile);</code></pre>
       <p>Open a file in <code>art/masks/</code> to inspect the outline. To use your own art, make an empty background and a second drawing with your characters in the same positions. Trace each layer as a solid white shape on a transparent 720 × 720 SVG canvas.</p>
       <div class="buttons"><a class="btn light" href="#artwork">← Artwork</a><a class="btn" href="#motion">Next · Set the motion →</a></div>
+      <p><a href="animation-playground/#masks">Try this step in the browser playground →</a></p>
     </section>
 
     <section id="motion" data-gif-step aria-labelledby="motion-title">
@@ -76,6 +79,7 @@ npm ci</code></pre>
         </div>
       </div>
       <div class="buttons"><a class="btn light" href="#layers">← Cutouts</a><a class="btn" href="#render">Next · Render frames →</a></div>
+      <p><a href="animation-playground/#motion">Try this step in the browser playground →</a></p>
     </section>
 
     <section id="render" data-gif-step aria-labelledby="render-title">
@@ -86,6 +90,7 @@ npm ci</code></pre>
       <pre class="gif-code"><code>npm run frames</code></pre>
       <p><strong>Try changing one thing.</strong> Colour the gold burst differently in the <code>fireworks</code> array or move one of Pip’s keyframes. Render a few numbered frames again before generating the whole loop.</p>
       <div class="buttons"><a class="btn light" href="#motion">← Motion</a><a class="btn" href="#export">Next · Export the GIF →</a></div>
+      <p><a href="animation-playground/#timing">Try this step in the browser playground →</a></p>
     </section>
 
     <section id="export" data-gif-step aria-labelledby="export-title">
@@ -100,6 +105,7 @@ ffprobe -v error -select_streams v:0 \
         <a class="btn light" href="#render">← Frames</a>
         <a class="btn" href="social/new-year-2027/source/many-maybes-new-year-source.zip" download>Download the complete project ZIP</a>
       </div>
+      <p><a href="animation-playground/#export">Try this step in the browser playground →</a></p>
     </section>
   </article>
 </main>
